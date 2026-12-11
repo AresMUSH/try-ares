@@ -31,7 +31,7 @@ class TryAres
     @steps = Content::STEPS
         
     $document.on :keydown, '#editor' do |e|
-      if ((e.ctrl? && !Helper.ios?) || ((Helper.macos? || Helper.ios?) && e.meta?)) && e.key == "Enter"
+      if ((e.ctrl? && !OSHelper.ios?) || ((OSHelper.macos? || OSHelper.ios?) && e.meta?)) && e.key == "Enter"
         e.prevent
         handle_run
       end

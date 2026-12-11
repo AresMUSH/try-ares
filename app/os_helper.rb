@@ -1,5 +1,5 @@
 # Credit: TryRuby
-class Helper
+class OSHelper
   def self.navigator
     $window&.navigator
   end

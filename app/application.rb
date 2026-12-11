@@ -1,7 +1,7 @@
 require 'opal'
 require 'native'
 require 'object_model'
-require 'helper'
+require 'os_helper'
 require 'client'
 require 'try_ares'
 require 'user'
