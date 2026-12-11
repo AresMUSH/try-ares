@@ -24,7 +24,20 @@ class TryAres
     $document.on(:click, '#btn_next') { handle_next }
     $document.on(:click, '#btn_back') { handle_back }
     
+    create_step_select
+    
     update_screen
+  end
+  
+  def create_step_select
+    select_control = $document.at_css("#step-select")
+
+    @steps.map { |s| s["title"] }.each_with_index do |title, i|
+      option = $document.create_element("option")
+      option[:value] = i      
+      option.text = title
+      select_control << option
+    end  
   end
   
   def current_step
@@ -70,7 +83,7 @@ class TryAres
     $document.at_css("#step-title").inner_html = current_title
     $document.at_css('#step-content').inner_html = current_step["body"]
 
-    $document.at_css("#step-select").value  = current_title
+    $document.at_css("#step-select").value  = @step_index.to_s
 
     # Disable the buttons that have no step to go to
     $document.at_css('#btn_back').disabled = (@step_index == 0)
