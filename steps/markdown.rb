@@ -1,14 +1,13 @@
 class MarkdownFormatter
 
-  def to_html(markdown)
+  def self.to_html(markdown)
     options = {
       tables: true,
       no_intra_emphasis: true,
       autolink: true,
       fenced_code_blocks: true,
-      strikethrough: true
+      strikethrough: true,
       hard_wrap: true, 
-      autolink: true, 
       safe_links_only: true,
     }        
         

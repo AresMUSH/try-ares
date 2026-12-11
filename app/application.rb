@@ -2,6 +2,7 @@ require 'opal'
 require 'native'
 require 'object_model'
 require 'helper'
+require 'client'
 require 'try_ares'
 require 'user'
 require "promise"
@@ -12,4 +13,13 @@ require "browser/setup/full"
 puts "Wow, running opal!"
 
 
-$window.on("dom:load") { TryAres.new }
+def client
+  $client
+end
+
+$document.ready do
+  engine = TryAres.new
+  $client = Client.new(engine)  
+end
+
+#$window.on("dom:load") { setup }

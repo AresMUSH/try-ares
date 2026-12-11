@@ -1,5 +1,6 @@
 # Rakefile
 require 'opal'
+require 'redcarpet'
 require "opal-browser"   # only here
 require_relative "steps/step_index"
 

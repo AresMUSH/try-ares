@@ -1,4 +1,5 @@
 require "yaml"
+require_relative "markdown"
 
 # Allows explicit ordering of steps instead of doing it by name or metadata
 class StepIndex
@@ -17,12 +18,16 @@ class StepIndex
     text = File.read(path)
     if (match = text.match(/\A---\s*\n(.*?)\n---/m))
       meta = YAML.safe_load(match[1]) || {}
-      body = match.post_match
+      body = MarkdownFormatter.to_html(match.post_match)
     else
       raise "Missing front matter in #{path}"
     end
+    
+    fields = meta || {}
+    fields["slug"] =  File.basename(path, ".md")
+    fields["body"] = body
 
-    { "slug" => File.basename(path, ".md"), "meta" => meta, "body" => body }
+    fields
   end
   
 end

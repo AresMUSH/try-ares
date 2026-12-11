@@ -45,7 +45,6 @@ button {
 }
 
 .title {
-  text-transform: uppercase;
   color: #256a9B;
   margin-top: 15px;
   font-weight: bold;
@@ -70,6 +69,10 @@ button {
   flex-basis: 575px;  
 }
 
+.instructions-panel code {
+  color: #256a9B;
+}
+
 .step-title {
   font-size: 2em;
 }
@@ -80,17 +83,22 @@ button {
 
 .editor-title {
   font-size: 2em;
+  text-transform: uppercase;
 }
 
 .code-editor { 
   border: 1px 
   solid #ccc; 
+  overflow: visible;
+  max-width: 570px;
 }
     
 .output-ok { 
-  color: green; 
+  background-color: green; 
+  color: white;
 }
 
 .output-error { 
-  color: red; 
+  color: white; 
+  background-color: red;
 }
