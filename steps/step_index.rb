@@ -1,0 +1,28 @@
+require "yaml"
+
+# Allows explicit ordering of steps instead of doing it by name or metadata
+class StepIndex
+
+  def self.steps
+    files = [
+      "intro.md",
+      "client.md"
+    ]
+    
+    # Loads from the root directory, but everything is in steps
+    files.map { |path| StepIndex.read_page(File.join("steps", path)) }
+  end
+  
+  def self.read_page(path)
+    text = File.read(path)
+    if (match = text.match(/\A---\s*\n(.*?)\n---/m))
+      meta = YAML.safe_load(match[1]) || {}
+      body = match.post_match
+    else
+      raise "Missing front matter in #{path}"
+    end
+
+    { "slug" => File.basename(path, ".md"), "meta" => meta, "body" => body }
+  end
+  
+end

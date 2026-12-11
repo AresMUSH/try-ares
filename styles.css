@@ -1,0 +1,96 @@
+@import url("https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil:opsz,wght@10..72,900&family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap");
+
+body { 
+  margin: 1.5rem; 
+  max-width: 1200px;
+  margin: auto;
+  
+  font-size: 16px;
+  font-family: "Open Sans", sans-serif;
+  line-height: 1.428571429;
+  color: #0c1319;
+}
+
+.container {
+  display: flex;
+  flex-direction: row;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+a {
+  color: #f25e3d;
+  text-decoration: none; }
+
+a:hover,
+a:focus,
+a:active {
+  font-weight: bold;
+  color: #f25e3d;
+  text-decoration: none; }
+
+
+button {
+    padding: 10px;
+    margin-top: 5px;
+}
+
+.navbar {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  width: 100%;
+  padding-bottom: 5px;
+  border-bottom: 20px solid #3D3D3D;
+}
+
+.title {
+  text-transform: uppercase;
+  color: #256a9B;
+  margin-top: 15px;
+  font-weight: bold;
+}
+
+.site-title {
+  font-family: "Big Shoulders Stencil", sans-serif;
+  font-size: 3em;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  text-transform: uppercase;
+  gap: 10px;
+  color: #f25e3d; /* #8C3420; */
+}
+
+.site-title img {
+  width: 75px;
+}
+
+.instructions-panel {
+  flex-basis: 575px;  
+}
+
+.step-title {
+  font-size: 2em;
+}
+
+.editor-panel { 
+  flex-basis: 575px;
+}
+
+.editor-title {
+  font-size: 2em;
+}
+
+.code-editor { 
+  border: 1px 
+  solid #ccc; 
+}
+    
+.output-ok { 
+  color: green; 
+}
+
+.output-error { 
+  color: red; 
+}

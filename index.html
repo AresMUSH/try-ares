@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>TryAres</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" integrity="sha384-zaeBlB/vwYsDRSlFajnDd7OydJ0cWk+c2OWybl3eSUf6hW2EbhlCsQPqKr3gkznT" crossorigin="anonymous">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js" integrity="sha384-ZYmwuq4n2gOcNxMSiJ6jyTj+BbIrilr7p6dlq6q5nmSWKmsH9UU4K1qqjycMkfmR" crossorigin="anonymous"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/mode/ruby/ruby.min.js" integrity="sha384-X1fjw3/PXnpDnnE168So+cJbmr6pkkiFoM+e25e2G7UNQRSLh5wcn/h7qbbSq2nC" crossorigin="anonymous"></script>
+
+  <script src="build.js"></script>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="shortcut icon" href="favicon.ico" id="favicon">
+
+</head>
+<body>
+  
+  <div class="container">
+    <div class="navbar">
+      <div class="site-title">
+        <img src="icon.png" alt="AresMUSH logo" />
+        Try AresMUSH
+      </div>
+      <a href="https://aresmush.com">aresmush.com</a>
+    </div>
+    
+    <div class="instructions-panel">
+      <div id="step-title" class="title step-title">Hello Ares</div>
+      <div id="step-content"></div>
+    </div>
+  
+    <div class="editor-panel">
+  
+      <div class="title editor-title">Editor</div>
+      <div id="editor" class="code-editor" id="input-editor">
+      </div>
+
+      <div class="action-buttons">
+        <button
+          id="btn_run"
+          type="button"
+          class="btn btn-primary"
+          aria-controls="output"
+        >
+          Run
+        </button>
+      </div>
+
+      <div class="title editor-title">Output</div>
+      <div id="output" class="code-editor" id="output-editor"></div>
+
+      <div class="action-buttons">
+        <button
+          type="button"
+          id="btn_back"
+          class="btn btn-secondary pull-left"
+        >
+          Back
+        </button>
+
+        <select
+          id="step-select"
+          class="form-select"
+        ></select>
+
+        <button
+          id="btn_next"
+          type="button"
+          class="btn btn-primary pull-right"
+        >
+          Next
+        </button>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
