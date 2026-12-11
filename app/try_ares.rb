@@ -4,32 +4,14 @@ require 'editor'
 class TryAres
     
   def initialize
-    @output_buffer = []
     @current_step = nil
     @loaded = false
     @step_index = 0
   
-    @output = Editor.new(
-     :output,
-     lineNumbers: false,
-     lineWrapping: true,
-     mode: 'text',
-     readOnly: true,
-     styleSelectedText: false,
-    )
-
-    @editor = Editor.new(
-     :editor,
-     lineNumbers: false,
-     lineWrapping: true,
-     mode: 'ruby',
-     tabMode: 'shift',
-     tabSize: 2,
-     theme: 'tomorrow-night-eighties',
-    )
-
     @steps = Content::STEPS
-        
+
+    @screen = Screen.new
+            
     $document.on :keydown, '#editor' do |e|
       if ((e.ctrl? && !OSHelper.ios?) || ((OSHelper.macos? || OSHelper.ios?) && e.meta?)) && e.key == "Enter"
         e.prevent
@@ -51,10 +33,6 @@ class TryAres
     step
   end
   
-  def scroll_to_top
-    $window.scroll.to(x: 0, y: 0)
-  end
-
   def move_step(move_by)
     @step_index = (@step_index + move_by).clamp(0, @steps.length - 1)
     update_screen
@@ -63,18 +41,13 @@ class TryAres
   def handle_copy
     copy_code = current_step["copy_code"]
     if (copy_code)
-      @editor.value = copy_code
-      @editor.focus
+      @screen.set_editor(copy_code)
     end    
   end
   
   def handle_run
-    return unless @output
-
-    @output_buffer = []
-    @output.value = ''
-    @editor.focus
-    source = @editor.value.strip
+    @screen.reset_output("")
+    source = @screen.editor_text
     return unless source
 
     eval_code source
@@ -93,7 +66,7 @@ class TryAres
     puts "Loading #{current_title}"
     
     @updating = true
-    scroll_to_top
+    @screen.scroll_to_top
     $document.at_css("#step-title").inner_html = current_title
     $document.at_css('#step-content').inner_html = current_step["body"]
 
@@ -112,56 +85,42 @@ class TryAres
       result = Opal.eval(source)
       show_result(result)
     rescue Exception => err
-      from = count_lines
-      print_to_output err
-      @output.mark_error(from, count_lines)
+      puts "ERROR: #{err}"
+      from_line = @screen.count_lines
+      @screen.print_to_output err
+      @screen.mark_error(from_line)
       show_result(nil)
     end
   end
 
   def show_result(result)
-    print_to_output(result) if @output_buffer.length == 0 && result && !result.empty?
+    
+    # Opal should have already printed the result, but in case it didn't...
+    if (!@screen.output_value && !result.blank?)
+      @screen.print_to_output(result)
+    end
 
     # Do not check the answer if there is no regexp matcher
     expected_answer = current_step["answer_regex"]
     
-    if current_step && 
-      # Only check the last line of output
-      value_to_check = @output_buffer.join.rstrip.lines.last
+    value_to_check = @screen.last_line_of_output
+    if !value_to_check.blank?
+      @screen.print_to_output("\n")
+      from_line = @screen.count_lines
 
-      print_to_output("\n")
-      from = count_lines
-
-      if value_to_check && !value_to_check.empty? && value_to_check.match(expected_answer)
-        print_to_output(current_step["ok_response"])
-        @output.mark_ok(from, count_lines)
+      if value_to_check.match(expected_answer)
+        @screen.print_to_output(current_step["ok_response"])
+        @screen.mark_ok(from_line)
       else
-        print_to_output(current_step["error_response"])
-        @output.mark_error(from, count_lines)
+        @screen.print_to_output(current_step["error_response"])
+        @screen.mark_error(from_line)
       end
     end
   end
 
-  # Count the number of lines AND \n's in the output
-  def count_lines
-    linecount = 0
-
-    @output_buffer.each do |line|
-      linecount += line.scan(/\n/).count
-    end
-
-    linecount - 1
-  end
-
-  def print_to_output(str, term = "\n")
-    return if !str
-    @output_buffer << str.to_s + term
-    @output.value = @output_buffer.join
-  end
-
   def output=(text)
-    @output.value = text
+    @screen.print_to_output(text)
   end
-    
+  
 end
 

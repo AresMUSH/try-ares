@@ -2,6 +2,7 @@ require 'opal'
 require 'native'
 require 'object_model'
 require 'os_helper'
+require 'screen'
 require 'client'
 require 'try_ares'
 require 'user'
@@ -12,6 +13,11 @@ require "browser/setup/full"
 
 puts "Wow, running opal!"
 
+class Object
+  def blank?
+    self.to_s.empty?
+  end
+end
 
 def client
   $client
