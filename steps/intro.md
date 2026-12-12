@@ -1,5 +1,5 @@
 ---
-title:  "Welcome, friend!"
+title:  "Welcome!"
 copy_code: 'client.emit "Welcome, friend!"'
 answer_regex: "Welcome, friend!"
 ok_response: Nice job.
@@ -16,7 +16,7 @@ Here's how a MUSH works:
 2. The command goes to the game server, which determines the output.
 3. The output (i.e., a list of players) is sent back to the player.
 
-In each step of the tutorial, you'll write some game server code in the **Editor**, then click the **Run** button. The output will appear in the **Output** window, showing you what the player sees.
+In each step of the tutorial, you'll write some game server code in the **Editor**, then click the **Run** button. The **Output** window shows you what the player would see.
 
 Let's try it!
 
@@ -26,5 +26,5 @@ Let's try it!
 
 <div class="note">
   <i class="fa-solid fa-shield-halved"></i>
-  The AresMUSH game server code is written in Ruby. It's okay if you aren't a Ruby expert, you can still do this tutorial. If you prefer, you can learn some Ruby first in the <a href="https://try.ruby-lang.org/" target="_blank">Try Ruby</a> tutorial, which inspired this one.
+  The AresMUSH game server code is written in Ruby. Even if you aren't a Ruby expert, you can still do this tutorial. If you prefer, you can learn some Ruby first in the <a href="https://try.ruby-lang.org/" target="_blank">Try Ruby</a> tutorial, which inspired this one.
 </div>

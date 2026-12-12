@@ -67,10 +67,17 @@ button {
 
 .instructions-panel {
   flex-basis: 575px;  
+  max-width: 575px;
+}
+
+code {
+  color: #256a9B;  
 }
 
 .instructions-panel code {
   color: #256a9B;
+  font-size: .8em;
+  text-wrap: wrap;
 }
 
 .step-title {
@@ -79,6 +86,7 @@ button {
 
 .editor-panel { 
   flex-basis: 575px;
+  max-width: 575px;
 }
 
 .editor-title {
@@ -91,6 +99,7 @@ button {
   solid #ccc; 
   overflow: visible;
   max-width: 570px;
+  font-size: 0.8em;
 }
 
 footer {

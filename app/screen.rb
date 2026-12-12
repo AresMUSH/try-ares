@@ -39,7 +39,7 @@ class Screen
     
   def print_to_output(str)
     return if !str
-    @output_buffer << str.to_s
+    @output_buffer = @output_buffer.concat(str.to_s.split("\n"))
     refresh_output
   end
   

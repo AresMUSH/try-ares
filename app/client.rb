@@ -1,5 +1,7 @@
 class Client
-  def initialize(engine)
+  attr_accessor :char
+  
+  def initialize(engine = nil)
     @engine = engine
   end
   
@@ -20,6 +22,21 @@ class Client
   end
   
   def send_text(text)
-    @engine.output=(text + "\n")
+    if (@engine)
+      @engine.output=(text.gsub("\n", "<br>"))
+    end
   end
+  
+  def connected_secs
+    rand(60) * 60
+  end
+  
+  def name
+    self.char ? self.char.name : "Anonymous"
+  end
+  
+  def logged_in?
+    true    
+  end
+
 end

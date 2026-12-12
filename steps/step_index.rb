@@ -7,7 +7,13 @@ class StepIndex
   def self.steps
     files = [
       "intro.md",
-      "client.md"
+      "client.md",
+      "commands.md",
+      "args.md",
+      "handlers.md",
+      "dispatcher.md",
+      "arg_parsing.md",
+      "required_args.md"      
     ]
     
     # Loads from the root directory, but everything is in steps

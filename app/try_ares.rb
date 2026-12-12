@@ -1,3 +1,4 @@
+# backtick_javascript: true
 require 'editor'
 
 # Credit: Adapted from TryRuby
@@ -9,10 +10,9 @@ class TryAres
     @loaded = false
   
     @steps = Content::STEPS
-    @step_index = get_from_storage(STEP_STORAGE_KEY) || 0
+    @step_index = (get_from_storage(STEP_STORAGE_KEY) || "0").to_i
 
-    puts get_from_storage(STEP_STORAGE_KEY)
-    puts @step_index
+    puts "Loading step #{@step_index}"
     @screen = Screen.new
             
     $document.on :keydown, '#editor' do |e|
@@ -41,6 +41,11 @@ class TryAres
       option.text = title
       select_control << option
     end  
+    
+    select_control.on(:change) do
+      set_step(select_control.value.to_i)
+    end
+    
   end
   
   def current_step
@@ -50,7 +55,12 @@ class TryAres
   end
   
   def move_step(move_by)
-    @step_index = (@step_index + move_by).clamp(0, @steps.length - 1)
+    new_step = (@step_index + move_by).clamp(0, @steps.length - 1)
+    set_step(new_step)
+  end
+    
+  def set_step(step)
+    @step_index = step
     @screen.reset
     save_to_storage(STEP_STORAGE_KEY, @step_index)
     update_screen
@@ -101,7 +111,14 @@ class TryAres
   # Run the user's Ruby code
   def eval_code(source)
     begin
-      result = Opal.eval(source)
+      
+      # Clear out our expected test classes to reset them between trials
+      # TBD this wasn't working
+      # PilotsCmd
+      #Object.send(:remove_const, :WhoCmd)
+      
+      #result = Opal.eval(source)
+      result = `Opal.eval(#{source})`
       show_result(result)
     rescue Exception => err
       puts "ERROR: #{err}"
@@ -122,7 +139,8 @@ class TryAres
     value_to_check = @screen.last_line_of_output
     
     if !value_to_check.blank? && !expected_answer.blank?
-      if value_to_check.match(expected_answer)
+      regex = Regexp.new(expected_answer, Regexp::IGNORECASE)
+      if value_to_check.match(regex)
         @screen.set_status_ok current_step["ok_response"]
       else
         @screen.set_status_error current_step["error_response"]
@@ -139,7 +157,7 @@ class TryAres
   end
 
   def save_to_storage(key, value)
-    $window.storage[key] = value
+    $window.storage[key] = "#{value}"
   end
 end
 
