@@ -2,7 +2,7 @@
 <html>
 <head>
   <meta charset="utf-8">
-  <title>TryAres</title>
+  <title>Learn Ares Code</title>
 
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.css" integrity="sha384-zaeBlB/vwYsDRSlFajnDd7OydJ0cWk+c2OWybl3eSUf6hW2EbhlCsQPqKr3gkznT" crossorigin="anonymous">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.16/codemirror.min.js" integrity="sha384-ZYmwuq4n2gOcNxMSiJ6jyTj+BbIrilr7p6dlq6q5nmSWKmsH9UU4K1qqjycMkfmR" crossorigin="anonymous"></script>
@@ -11,7 +11,7 @@
   <script src="build.js"></script>
   <link rel="stylesheet" href="styles.css">
   <link rel="shortcut icon" href="favicon.ico" id="favicon">
-
+  <script src="https://kit.fontawesome.com/3a6f5511d3.js" crossorigin="anonymous"></script>
 </head>
 <body>
   
@@ -19,7 +19,7 @@
     <div class="navbar">
       <div class="site-title">
         <img src="icon.png" alt="AresMUSH logo" />
-        Try AresMUSH
+        Learn Ares Code
       </div>
       <a href="https://aresmush.com">aresmush.com</a>
     </div>
@@ -56,7 +56,9 @@
       </div>
 
       <div class="title editor-title">Output</div>
-      <div id="output" class="code-editor" id="output-editor"></div>
+      <div id="output" class="output-box"></div>
+      
+      <div id="status" class="status-box"></div>
 
       <div class="action-buttons">
         <button
@@ -82,5 +84,8 @@
       </div>
     </div>
   </div>
+  
+<footer>
+  <a href="#">License</a>  | Adapted from <a href="https://try.ruby-lang.org/">TryRuby</a>. 
 </body>
 </html>

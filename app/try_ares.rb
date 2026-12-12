@@ -2,14 +2,17 @@ require 'editor'
 
 # Credit: Adapted from TryRuby
 class TryAres
-    
+  STEP_STORAGE_KEY = "tryares_step"
+  
   def initialize
     @current_step = nil
     @loaded = false
-    @step_index = 0
   
     @steps = Content::STEPS
+    @step_index = get_from_storage(STEP_STORAGE_KEY) || 0
 
+    puts get_from_storage(STEP_STORAGE_KEY)
+    puts @step_index
     @screen = Screen.new
             
     $document.on :keydown, '#editor' do |e|
@@ -48,6 +51,8 @@ class TryAres
   
   def move_step(move_by)
     @step_index = (@step_index + move_by).clamp(0, @steps.length - 1)
+    @screen.reset
+    save_to_storage(STEP_STORAGE_KEY, @step_index)
     update_screen
   end
   
@@ -59,7 +64,8 @@ class TryAres
   end
   
   def handle_run
-    @screen.reset_output("")
+    @screen.reset_output
+    @screen.set_status("")
     source = @screen.editor_text
     return unless source
 
@@ -99,9 +105,7 @@ class TryAres
       show_result(result)
     rescue Exception => err
       puts "ERROR: #{err}"
-      from_line = @screen.count_lines
-      @screen.print_to_output err
-      @screen.mark_error(from_line)
+      @screen.set_status_error err 
       show_result(nil)
     end
   end
@@ -109,24 +113,19 @@ class TryAres
   def show_result(result)
     
     # Opal should have already printed the result, but in case it didn't...
-    if (!@screen.output_value && !result.blank?)
+    if (!@screen.has_output? && !result.blank?)
       @screen.print_to_output(result)
     end
 
     # Do not check the answer if there is no regexp matcher
-    expected_answer = current_step["answer_regex"]
-    
+    expected_answer = current_step["answer_regex"]    
     value_to_check = @screen.last_line_of_output
-    if !value_to_check.blank?
-      @screen.print_to_output("\n")
-      from_line = @screen.count_lines
-
+    
+    if !value_to_check.blank? && !expected_answer.blank?
       if value_to_check.match(expected_answer)
-        @screen.print_to_output(current_step["ok_response"])
-        @screen.mark_ok(from_line)
+        @screen.set_status_ok current_step["ok_response"]
       else
-        @screen.print_to_output(current_step["error_response"])
-        @screen.mark_error(from_line)
+        @screen.set_status_error current_step["error_response"]
       end
     end
   end
@@ -135,5 +134,12 @@ class TryAres
     @screen.print_to_output(text)
   end
   
+  def get_from_storage(key)
+    $window.storage[key]
+  end
+
+  def save_to_storage(key, value)
+    $window.storage[key] = value
+  end
 end
 

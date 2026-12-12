@@ -2,15 +2,6 @@ class Screen
   def initialize
     @output_buffer = []
     
-    @output = Editor.new(
-     :output,
-     lineNumbers: false,
-     lineWrapping: true,
-     mode: 'text',
-     readOnly: true,
-     styleSelectedText: false,
-    )
-
     @editor = Editor.new(
      :editor,
      lineNumbers: false,
@@ -23,6 +14,12 @@ class Screen
     
   end
   
+  def reset
+    set_editor("")
+    reset_output
+    set_status("")
+  end
+    
   def editor_text
     @editor.value.strip
   end
@@ -35,44 +32,39 @@ class Screen
     @editor.value = text
   end
   
-  def reset_output(text)
-    @output_buffer = text == "" ? [] : [text]
-    @output.value = text
-  end
-  
-  def mark_error(from_line)
-    @output.mark_error(from_line, count_lines)
-  end
-  
-  def mark_ok(from_line)
-    @output.mark_ok(from_line, count_lines)
-  end
-  
-  
-  # Count the number of lines AND \n's in the output
-  def count_lines
-    linecount = 0
-
-    @output_buffer.each do |line|
-      linecount += line.scan(/\n/).count
-    end
-
-    linecount - 1
-  end
-
-  def print_to_output(str, term = "\n")
-    return if !str
-    @output_buffer << str.to_s + term
-    @output.value = @output_buffer.join
-  end
-  
-  def output_value
-    @output.value
+  def reset_output
+    @output_buffer = []
+    refresh_output
   end
     
+  def print_to_output(str)
+    return if !str
+    @output_buffer << str.to_s
+    refresh_output
+  end
+  
+  def refresh_output
+    $document.at_css("#output").inner_html = @output_buffer.join("<br/>")
+  end
+  
+  def has_output?
+    @output_buffer.length > 0
+  end    
     
   def last_line_of_output
-    @output_buffer.join.rstrip.lines.last
+    @output_buffer[-1]
+  end
+  
+  def set_status_ok(str)
+    set_status "<div class='status-ok'>#{str}</div>"
+  end
+
+  def set_status_error(str)
+    set_status "<div class='status-error'>#{str}</div>"
+  end
+  
+  def set_status(str)
+    $document.at_css("#status").inner_html = str;
   end
   
 end
