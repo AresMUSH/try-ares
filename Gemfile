@@ -10,3 +10,4 @@ gem "webrick", ">= 1.9"
 gem 'redcarpet', '~> 3.6.1'
 
 gem "opal-browser", ">= 0.3.5"
+gem "rake", ">= 13.4"
