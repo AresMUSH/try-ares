@@ -1,6 +1,6 @@
 AresMUSH is a next-gen server platform that brings modern features to MUSHes: online, multiplayer, text-based games.
 
-This is an interactive coding tutorial that introduces the basic principles of coding in AresMUSH.
+Try Ares is an interactive coding tutorial that introduces the basic principles of coding in AresMUSH.
 
 For more information see:  [https://aresmush.com](https://aresmush.com)
 

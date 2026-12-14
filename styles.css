@@ -9,13 +9,14 @@ body {
   font-family: "Open Sans", sans-serif;
   line-height: 1.428571429;
   color: #0c1319;
+
 }
 
 .container {
   display: flex;
   flex-direction: row;
-  gap: 20px;
   flex-wrap: wrap;
+  gap: 5px;
 }
 
 a {
@@ -68,6 +69,7 @@ button {
 .instructions-panel {
   flex-basis: 575px;  
   max-width: 575px;
+  padding: 0px 10px;
 }
 
 code {
@@ -87,6 +89,7 @@ code {
 .editor-panel { 
   flex-basis: 575px;
   max-width: 575px;
+  padding: 0px 10px;
 }
 
 .editor-title {
