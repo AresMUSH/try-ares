@@ -55,16 +55,9 @@ class Screen
     @output_buffer[-1]
   end
   
-  def set_status_ok(str)
-    set_status "<div class='status-ok'>#{str}</div>"
-  end
-
-  def set_status_error(str)
-    set_status "<div class='status-error'>#{str}</div>"
-  end
-  
-  def set_status(str)
-    $document.at_css("#status").inner_html = str;
+  def set_status(str, status = "none")
+    html = "<div class='status status-#{status}'>#{str}</div>"
+    $document.at_css("#status").inner_html = html;
   end
   
 end

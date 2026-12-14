@@ -13,7 +13,15 @@ class StepIndex
       "handlers.md",
       "dispatcher.md",
       "arg_parsing.md",
-      "required_args.md"      
+      "args_required.md",
+      "arg_types.md",
+      "database.md",
+      "updates.md",
+      "queries.md",
+      "permissions.md",
+      "helpers.md",
+      "references.md",
+      "next.md"      
     ]
     
     # Loads from the root directory, but everything is in steps

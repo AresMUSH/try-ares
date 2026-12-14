@@ -109,11 +109,24 @@ footer {
   padding: 20px;
 }
 
+details { 
+  padding: 10px;
+  border: 1px solid #ccc;
+
+}
+
 .note {
   background-color: #FFF9E6;
   border: 1px solid #ffda6a; 
   padding: 15px;
  }
+ 
+ .info {
+   background-color: #E6F2FE;
+   border: 1px solid #3296FB; 
+   padding: 8px;
+   font-size: .8em;
+  }
  
  .ansi-success {
    color: green;
@@ -137,19 +150,21 @@ footer {
    margin: 15px 0px 15px 0px;
  }
  
-    
- .status-ok { 
-   background-color: green; 
+ .status {
    color: white;
-   padding: 10px;
-  
+   padding: 10px;   
+ }
+ 
+ .status-ok { 
+   background-color: green;   
+ }
+ 
+ .status-not-ok { 
+   background-color: blue;
  }
 
  .status-error { 
-   color: white; 
    background-color: red;
-   padding: 10px;
-  
  }
  
  .action-buttons {

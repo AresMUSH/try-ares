@@ -122,7 +122,7 @@ class TryAres
       show_result(result)
     rescue Exception => err
       puts "ERROR: #{err}"
-      @screen.set_status_error err 
+      @screen.set_status err, "error"
       show_result(nil)
     end
   end
@@ -141,9 +141,9 @@ class TryAres
     if !value_to_check.blank? && !expected_answer.blank?
       regex = Regexp.new(expected_answer, Regexp::IGNORECASE)
       if value_to_check.match(regex)
-        @screen.set_status_ok current_step["ok_response"]
+        @screen.set_status current_step["ok_response"] || "Nice job!", "ok"
       else
-        @screen.set_status_error current_step["error_response"]
+        @screen.set_status current_step["error_response"] || "Not quite. Try again?", "not-ok"
       end
     end
   end

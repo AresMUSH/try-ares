@@ -1,3 +1,5 @@
+# Adapted from AresMUSH code to work with Opal.
+
 class Client
   attr_accessor :char
   
@@ -23,12 +25,12 @@ class Client
   
   def send_text(text)
     if (@engine)
-      @engine.output=(text.gsub("\n", "<br>"))
+      @engine.output=((text || "").gsub("\n", "<br>"))
     end
   end
   
   def connected_secs
-    rand(60) * 60
+    Time.now - ($start_time || Time.now)
   end
   
   def name

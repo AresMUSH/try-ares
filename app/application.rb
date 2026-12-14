@@ -17,26 +17,33 @@ def client
   $client
 end
 
+def enactor
+  $client.char
+end
+
+$start_time = Time.now
+
 $document.ready do
   engine = TryAres.new
-  $client = Client.new(engine)  
-  $client_monitor = ClientMonitor.new
   
-  
-  
-  apollo = Character.create({ name: "Apollo" })
-  starbuck = Character.create({ name: "Starbuck" })
-  athena = Character.create({ name: "Athena" }) 
-  
+  apollo = Character.create({ name: "Lee", roles: [ "squadron_leader" ] })
+  starbuck = Character.create({ name: "Kara", roles: [ "squadron_leader" ] })
+  athena = Character.create({ name: "Sharon" }) 
+  adama = Character.create({ name: "Adama" })
+
   apollo_client = Client.new
   apollo_client.char = apollo  
   starbuck_client = Client.new
   starbuck_client.char = starbuck
   athena_client = Client.new
   athena_client.char = athena
-  
-  $client_monitor.clients = [ apollo_client, starbuck_client, athena_client ]
-  
+
+  $client = Client.new(engine)  
+  $client.char = adama
+
+  $client_monitor = ClientMonitor.new
+  $client_monitor.clients = [ apollo_client, starbuck_client, athena_client, $client ]
+    
 end
 
 #$window.on("dom:load") { setup }
