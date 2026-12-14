@@ -122,7 +122,7 @@ class TryAres
       show_result(result)
     rescue Exception => err
       puts "ERROR: #{err}"
-      @screen.set_status err, "error"
+      @screen.set_status "The code encountered an error.<br>Please be sure to type it exactly as written.<br>Code error: #{err}", "error"
       show_result(nil)
     end
   end
