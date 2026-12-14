@@ -31,7 +31,7 @@ First, let's create a notification:
 ```
 char = Character.named("Kara")
 notification = Login.notify(char, :achievement, "Test notification 1")
-client.emit "Notification created."
+client.emit "Notification created for character #{char.id}."
 ```
 
 Next, let's view Kara's notifications. There may be one from the previous step as well.
