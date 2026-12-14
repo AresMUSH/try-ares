@@ -1,7 +1,7 @@
 ---
 title:  "So Say We All"
-copy_code: 'client.emit "Happy coding!'
-answer_regex: ".+"
+copy_code: 'client.emit "Happy coding!"'
+answer_regex: ".*"
 ---
 
 That concludes our interactive introduction to coding for AresMUSH. There's plenty more to learn, including advanced database topics, nuances of the plugin command handling, and coding for the web portal.
