@@ -24,6 +24,7 @@ class TryAres
 
     $document.on(:click, '#btn_run') { handle_run }
     $document.on(:click, '#btn_copy') { handle_copy }
+    $document.on(:click, '#btn_reset') { handle_reset }
     $document.on(:click, '#btn_next') { handle_next }
     $document.on(:click, '#btn_back') { handle_back }
     
@@ -66,6 +67,10 @@ class TryAres
     update_screen
   end
   
+  def handle_reset
+    @screen.reset 
+  end
+
   def handle_copy
     copy_code = current_step["copy_code"]
     if (copy_code)

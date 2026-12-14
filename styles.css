@@ -36,6 +36,16 @@ button {
     margin-top: 5px;
 }
 
+.btn-primary {
+  color: white;
+  background-color: #f25e3d;
+  border-color: #C42F0E;
+}
+
+.btn-secondary {
+  background-color: #eee;
+}
+
 .navbar {
   display: flex;
   flex-direction: row;
@@ -132,7 +142,7 @@ details {
   }
  
  .ansi-success {
-   color: green;
+   color: #578c63;
  }
  
  .ansi-failure {
@@ -159,7 +169,7 @@ details {
  }
  
  .status-ok { 
-   background-color: green;   
+   background-color: #578c63;   
  }
  
  .status-not-ok { 

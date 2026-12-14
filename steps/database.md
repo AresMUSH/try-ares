@@ -1,6 +1,6 @@
 ---
 title:  "There are Twelve Models"
-copy_code: "client.emit enactor.name"
+copy_code: 'client.emit "Client Name: #{client.char.name}"'
 answer_regex: "Adama"
 ---
 
@@ -29,9 +29,9 @@ This is done so often that there's actually a shortcut for it in the `CommandHan
 
 Our test client is logged in to the character named "Adama" Let's try both versions:
 
-`client.emit client.char.name`
+`client.emit "Client Name: #{client.char.name}"`
 
-`client.emit enactor.name`
+`client.emit "Enactor Name: #{enactor.name}"`
 
 <div class="note">
   <i class="fa-solid fa-shield-halved"></i>
